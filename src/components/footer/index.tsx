@@ -6,6 +6,7 @@ import { Mail, Phone, MapPin } from 'lucide-react'
 
 import { FaFacebookF, FaInstagram, FaYoutube, FaGithub } from 'react-icons/fa'
 import { FaXTwitter } from 'react-icons/fa6'
+import { MANAGE_THIS_SITE_TEXT, manageThisSiteHref } from '@/lib/manage-this-site'
 
 const Footer: React.FC = () => {
   const currentYear = React.useMemo(() => new Date().getFullYear(), [])
@@ -205,7 +206,22 @@ const Footer: React.FC = () => {
             className="underline hover:text-[#FFD700] transition-colors"
           >
             Free For Charity
-          </a>{' '}
+          </a>
+          {manageThisSiteHref() && (
+            <>
+              {' | '}
+              {/* FFC footer standard: "Manage this site" goes to this site's own
+                  repository README, which explains how the charity's team edits
+                  the site. Keep it when customizing. */}
+              <a
+                href={manageThisSiteHref() ?? undefined}
+                rel="noopener"
+                className="underline hover:text-[#FFD700] transition-colors"
+              >
+                {MANAGE_THIS_SITE_TEXT}
+              </a>
+            </>
+          )}{' '}
           |{' '}
           <a
             href="https://freeforcharity.org/hub/"
